@@ -1,0 +1,242 @@
+/* app.css - polished version */
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* layout for the app: let page containers control centering */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+
+  /* make body normal flow so children widths behave predictably */
+  display: block;
+  min-height: 100vh;
+  padding: 60px 0;
+}
+
+
+
+/* ----------------------
+   FORM / CREATE / EDIT
+   ---------------------- */
+
+
+/* Centered Form Pages (Login, Register, etc.) */
+.form-container {
+  width: 100%;
+  max-width: 350px; /* ✅ Default narrow width for auth pages */
+  margin: 60px auto;
+  padding: 36px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+
+.form-container h2 {
+  margin-bottom: 18px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.form-group { margin-bottom: 14px; }
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+/* Inputs: readable dark text on white background */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #222;            /* ensure visible text */
+  background: #ffffff;    /* ensure white background */
+  resize: vertical;
+}
+
+/* Task form: larger width on desktop, responsive on small screens */
+.form-container.task-form-container {
+  /* fixed target width on larger screens */
+  width: 900px !important;
+  max-width: calc(100% - 80px) !important; /* keep it inside viewport */
+  margin: 48px auto !important;            /* center horizontally */
+  padding: 48px 60px !important;
+  display: block !important;
+  box-sizing: border-box;
+}
+
+/* ensure inner form stretches to container */
+.form-container.task-form-container form {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* slightly larger inputs inside task form for visual balance */
+.form-container.task-form-container input,
+.form-container.task-form-container textarea,
+.form-container.task-form-container select {
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+
+
+
+/* Full-width primary button */
+button.primary-btn {
+  width: 100%;
+  border: none;
+  padding: 12px;
+  background: #007bff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+button.primary-btn:hover { background: #0056b3; }
+
+/* Generic button reset for consistency */
+button { border-radius: 8px; font-size: 14px; }
+
+/* Small helper link */
+.link-text { margin-top: 12px; text-align: center; color: #555; }
+.link-text span { color: #007bff; cursor: pointer; }
+
+/* ----------------------
+   TASK LIST / TABLE
+   ---------------------- */
+
+.page-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.06);
+  align-self: stretch;
+  display: block;
+}
+
+.top-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+
+/* Logout button */
+.top-bar button {
+  padding: 10px 14px;
+  border: none;
+  background: #dc3545;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Create button */
+.create-task-btn {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Table wrapper: adds breathing room and allows horizontal scroll */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;       /* important for many columns */
+  padding-right: 10px;    /* prevents action buttons from visually escaping */
+  margin-top: 8px;
+}
+
+/* Table layout */
+.page-container table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;   /* allow natural fit */
+}
+
+.page-container table th,
+.page-container table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+.page-container table th {
+  background: #f7f7f8;
+  font-weight: 700;
+  color: #222;
+  text-align: left;
+}
+
+/* Allow longer title/desc to wrap */
+.page-container table td:nth-child(2),
+.page-container table td:nth-child(3) { white-space: normal; }
+
+/* Actions column: inline on wide screens */
+.actions-cell {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+/* action buttons */
+.action-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-block;
+  min-width: 84px;
+  text-align: center;
+}
+
+.edit-btn { background: #ffc107; color: #222; }
+.delete-btn { background: #dc3545; color: white; }
+
+.action-btn:hover { opacity: 0.95; transform: translateY(-1px); transition: all 120ms ease; }
+
+/* ----------------------
+   RESPONSIVE
+   ---------------------- */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .page-container { max-width: 980px; padding: 20px; }
+  .page-container table { min-width: 680px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body { align-items: flex-start; padding-top: 18px; }
+
+  .form-container { max-width: 96%; padding: 20px; }
+
+  .page-container { width: 100%; max-width: 100%; padding: 16px; border-radius: 8px; }
+
+  /* Stack actions vertically on small screens */
+  .actions-cell { flex-direction: column; gap: 8px; align-items: stretch; }
+  .action-btn { width: 100%; min-width: 0; }
+
+  /* Table wrapper allows horizontal scroll on small screens */
+  .table-wrapper { overflow-x: auto; }
+}
